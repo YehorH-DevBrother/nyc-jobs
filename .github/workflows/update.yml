@@ -1,0 +1,64 @@
+# Runs nyc_jobs.py every morning and publishes the results to the GitHub Pages site (docs/).
+# Manual run: GitHub -> Actions -> "Update jobs" -> "Run workflow".
+name: Update jobs
+
+on:
+  schedule:
+    - cron: "17 5 * * *"        # every day 05:17 UTC (07:17 Kyiv, 00:17 New York)
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "Remote scope"
+        type: choice
+        options: [remote, worldwide, europe, any]
+        default: remote
+      include_likely:
+        description: "Include companies only 'likely' in NYC (HN posts without a job board)"
+        type: boolean
+        default: true
+      events:
+        description: "Also collect New York events (Luma)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-jobs
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run nyc_jobs.py
+        env:
+          SCOPE: ${{ inputs.scope || 'remote' }}
+          LIKELY: ${{ github.event_name == 'schedule' || inputs.include_likely }}
+          EVENTS: ${{ github.event_name == 'schedule' || inputs.events }}
+        run: |
+          ARGS="--scope $SCOPE --out docs/data/jobs.csv --events-out docs/data/events.csv"
+          if [ "$LIKELY" = "true" ]; then ARGS="$ARGS --include-likely"; fi
+          if [ "$EVENTS" = "true" ]; then ARGS="$ARGS --events"; fi
+          python nyc_jobs.py $ARGS 2>&1 | tee docs/data/run.log
+          printf '{"updated": "%s", "scope": "%s"}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$SCOPE" > docs/data/meta.json
+
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data
+          if git diff --staged --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update jobs $(date -u +%Y-%m-%d)"
+            git push
+          fi

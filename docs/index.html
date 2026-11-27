@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>NYC Remote Dev Jobs — Web3 · AI · Healthcare</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6b66; --line: #e4e3de;
+    --accent: #2f5bd3; --accent-soft: #e8eefc; --chip: #f0efea;
+    --ww: #1e7a4c; --ww-soft: #e3f3ea; --eu: #2f5bd3; --eu-soft: #e8eefc;
+    --us: #9a5b00; --us-soft: #fbf0dc; --other: #6b6b66; --other-soft: #efeeea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141413; --panel: #1d1d1b; --ink: #ecebe6; --muted: #9c9b95; --line: #2e2e2b;
+      --accent: #7d9cf0; --accent-soft: #1f2a45; --chip: #262624;
+      --ww: #6fd3a0; --ww-soft: #173326; --eu: #7d9cf0; --eu-soft: #1f2a45;
+      --us: #e6b15e; --us-soft: #3a2c14; --other: #9c9b95; --other-soft: #262624;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
+  header { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+  h1 { margin: 0 0 4px; font-size: 24px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 14px; }
+  .head-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 8px;
+         border: 1px solid var(--line); background: var(--panel); color: var(--ink); text-decoration: none;
+         font: inherit; font-size: 14px; cursor: pointer; }
+  .btn:hover { border-color: var(--muted); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tabs { display: flex; gap: 4px; margin: 24px 0 14px; border-bottom: 1px solid var(--line); }
+  .tab { padding: 10px 14px; border: 0; background: none; color: var(--muted); font: inherit; font-weight: 600;
+         cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tab.active { color: var(--ink); border-bottom-color: var(--accent); }
+  .tab .n { font-weight: 500; color: var(--muted); margin-left: 4px; }
+  .filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+  .filters input[type=search], .filters select {
+    padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel);
+    color: var(--ink); font: inherit; font-size: 14px; }
+  .filters input[type=search] { flex: 1 1 260px; min-width: 200px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel);
+          color: var(--muted); font-size: 13px; cursor: pointer; user-select: none; }
+  .chip.on { color: var(--ink); background: var(--chip); border-color: var(--muted); }
+  label.toggle { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; color: var(--muted); cursor: pointer; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted);
+       font-weight: 600; cursor: pointer; white-space: nowrap; position: sticky; top: 0; background: var(--panel); }
+  th .arrow { opacity: 0.6; }
+  tr:last-child td { border-bottom: 0; }
+  td a { color: var(--accent); text-decoration: none; font-weight: 500; }
+  td a:hover { text-decoration: underline; }
+  .muted { color: var(--muted); }
+  .small { font-size: 12px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .b-ww { color: var(--ww); background: var(--ww-soft); }
+  .b-eu { color: var(--eu); background: var(--eu-soft); }
+  .b-us { color: var(--us); background: var(--us-soft); }
+  .b-other { color: var(--other); background: var(--other-soft); }
+  .check { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; }
+  .empty { padding: 40px 20px; text-align: center; color: var(--muted); }
+  .foot { margin-top: 14px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1 data-i18n="title">Удалённые вакансии разработчиков в компаниях Нью-Йорка</h1>
+      <div class="sub"><span data-i18n="niches">Web3 · AI · Healthcare</span> · <span id="updated"></span></div>
+    </div>
+    <div class="head-actions">
+      <a class="btn primary" id="formLink" hidden target="_blank" rel="noopener" data-i18n="ownSearch">Свой поиск →</a>
+      <button class="btn" id="langBtn" type="button">EN</button>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="jobs" role="tab"><span data-i18n="jobs">Вакансии</span><span class="n" id="nJobs"></span></button>
+    <button class="tab" data-tab="events" role="tab"><span data-i18n="events">События в Нью-Йорке</span><span class="n" id="nEvents"></span></button>
+  </div>
+
+  <!-- JOBS -->
+  <section id="tab-jobs">
+    <div class="filters">
+      <input type="search" id="q" data-i18n-ph="searchJobs" placeholder="Поиск: компания, должность, стек…">
+      <div class="chips" id="scopeChips"></div>
+      <select id="niche"></select>
+      <label class="toggle"><input type="checkbox" id="likely"> <span data-i18n="showLikely">показывать «likely» (NYC не подтверждён)</span></label>
+    </div>
+    <div class="card"><div class="scroll">
+      <table>
+        <thead><tr>
+          <th data-k="company"><span data-i18n="cCompany">Компания</span> <span class="arrow"></span></th>
+          <th data-k="title"><span data-i18n="cTitle">Вакансия</span> <span class="arrow"></span></th>
+          <th data-k="remote_scope"><span data-i18n="cScope">Откуда можно работать</span> <span class="arrow"></span></th>
+          <th data-k="niche"><span data-i18n="cNiche">Ниша</span> <span class="arrow"></span></th>
+          <th data-k="nyc_hq"><span data-i18n="cNyc">Нью-Йорк</span> <span class="arrow"></span></th>
+          <th data-k="posted"><span data-i18n="cPosted">Дата</span> <span class="arrow"></span></th>
+        </tr></thead>
+        <tbody id="jobsBody"></tbody>
+      </table>
+    </div><div class="empty" id="jobsEmpty" hidden></div></div>
+    <div class="foot">
+      <span id="jobsCount"></span>
+      <a class="btn" href="data/jobs.csv" download data-i18n="dlJobs">Скачать CSV</a>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section id="tab-events" hidden>
+    <div class="filters">
+      <input type="search" id="qe" data-i18n-ph="searchEvents" placeholder="Поиск: событие, место, компания…">
+      <label class="toggle"><input type="checkbox" id="onlyCo"> <span data-i18n="onlyCo">только с нанимающими компаниями</span></label>
+    </div>
+    <div class="card"><div class="scroll">
+      <table>
+        <thead><tr>
+          <th data-k="date_ny"><span data-i18n="cDate">Дата (Нью-Йорк)</span> <span class="arrow"></span></th>
+          <th data-k="event"><span data-i18n="cEvent">Событие</span> <span class="arrow"></span></th>
+          <th data-k="venue"><span data-i18n="cVenue">Место</span> <span class="arrow"></span></th>
+          <th data-k="hiring_companies"><span data-i18n="cHiring">Нанимающие компании</span> <span class="arrow"></span></th>
+          <th data-k="niche"><span data-i18n="cNiche">Ниша</span> <span class="arrow"></span></th>
+        </tr></thead>
+        <tbody id="eventsBody"></tbody>
+      </table>
+    </div><div class="empty" id="eventsEmpty" hidden></div></div>
+    <div class="foot">
+      <span id="eventsCount"></span>
+      <a class="btn" href="data/events.csv" download data-i18n="dlEvents">Скачать CSV</a>
+    </div>
+  </section>
+</div>
+
+<script>
+// Link to the Streamlit form ("own search"). Paste your Streamlit app URL here after deploying it.
+const STREAMLIT_URL = "";
+
+const T = {
+  ru: {
+    title: "Удалённые вакансии разработчиков в компаниях Нью-Йорка", niches: "Web3 · AI · Healthcare",
+    ownSearch: "Свой поиск →", jobs: "Вакансии", events: "События в Нью-Йорке",
+    searchJobs: "Поиск: компания, должность, стек…", searchEvents: "Поиск: событие, место, компания…",
+    showLikely: "показывать «likely» (NYC не подтверждён)", onlyCo: "только с нанимающими компаниями",
+    cCompany: "Компания", cTitle: "Вакансия", cScope: "Откуда можно работать", cNiche: "Ниша", cNyc: "Нью-Йорк",
+    cPosted: "Дата", cDate: "Дата (Нью-Йорк)", cEvent: "Событие", cVenue: "Место", cHiring: "Нанимающие компании",
+    dlJobs: "Скачать CSV", dlEvents: "Скачать CSV", allNiches: "Все ниши",
+    sWW: "Любая страна", sEU: "Европа", sUSEU: "США + Европа", sUS: "Только США", sOther: "Другое",
+    updated: "Обновлено", never: "данных ещё нет", shown: (a, b) => `Показано ${a} из ${b}`,
+    noData: "Данных пока нет. Запустите workflow «Update jobs» на GitHub (вкладка Actions).",
+    noMatch: "Ничего не найдено. Измените фильтры.", check: "проверить в вакансии",
+    nycYes: "подтверждён", nycLikely: "вероятно",
+  },
+  en: {
+    title: "Remote developer jobs at New York companies", niches: "Web3 · AI · Healthcare",
+    ownSearch: "Custom search →", jobs: "Jobs", events: "New York events",
+    searchJobs: "Search: company, title, stack…", searchEvents: "Search: event, venue, company…",
+    showLikely: "show “likely” (NYC not confirmed)", onlyCo: "only with hiring companies",
+    cCompany: "Company", cTitle: "Job", cScope: "Who can apply", cNiche: "Niche", cNyc: "NYC",
+    cPosted: "Date", cDate: "Date (New York)", cEvent: "Event", cVenue: "Venue", cHiring: "Hiring companies",
+    dlJobs: "Download CSV", dlEvents: "Download CSV", allNiches: "All niches",
+    sWW: "Anywhere", sEU: "Europe", sUSEU: "US + Europe", sUS: "US only", sOther: "Other",
+    updated: "Updated", never: "no data yet", shown: (a, b) => `Showing ${a} of ${b}`,
+    noData: "No data yet. Run the “Update jobs” workflow on GitHub (Actions tab).",
+    noMatch: "Nothing found. Change the filters.", check: "check the posting",
+    nycYes: "confirmed", nycLikely: "likely",
+  },
+};
+let lang = (localStorageGet("lang") || ((navigator.language || "").startsWith("ru") || (navigator.language || "").startsWith("uk") ? "ru" : "en"));
+const t = k => T[lang][k];
+
+function localStorageGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function localStorageSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+// --- CSV parsing (handles quotes, commas and newlines inside fields, BOM) ---
+function parseCSV(text) {
+  text = text.replace(/^﻿/, "");
+  const rows = []; let row = [], field = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else q = false; }
+      else field += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") { row.push(field); field = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(field); field = "";
+      if (row.length > 1 || row[0] !== "") rows.push(row);
+      row = [];
+    } else field += c;
+  }
+  if (field !== "" || row.length) { row.push(field); rows.push(row); }
+  if (!rows.length) return [];
+  const head = rows[0];
+  return rows.slice(1).map(r => Object.fromEntries(head.map((h, i) => [h, r[i] || ""])));
+}
+
+async function load(path) {
+  try {
+    const r = await fetch(path, { cache: "no-store" });
+    if (!r.ok) return null;
+    return await r.text();
+  } catch (e) { return null; }
+}
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const safeUrl = u => /^https?:\/\//i.test(u) ? u : "#";
+
+function scopeKey(s) {
+  if (s.startsWith("Worldwide")) return "ww";
+  if (s.startsWith("US + Europe")) return "useu";
+  if (s.startsWith("Europe")) return "eu";
+  if (s === "US only") return "us";
+  return "other";
+}
+const SCOPES = [["ww", "sWW", "b-ww"], ["eu", "sEU", "b-eu"], ["useu", "sUSEU", "b-eu"], ["us", "sUS", "b-us"], ["other", "sOther", "b-other"]];
+
+let jobs = [], events = [], meta = null;
+const state = { tab: "jobs", scopes: new Set(["ww", "eu", "useu", "us", "other"]), niche: "", likely: true,
+                q: "", qe: "", onlyCo: false, sortJ: ["remote_scope", 1], sortE: ["date_ny", 1] };
+
+function sortRows(rows, [k, dir]) {
+  const order = { ww: 0, eu: 1, useu: 2, us: 3, other: 4 };
+  return rows.slice().sort((a, b) => {
+    let x = a[k] || "", y = b[k] || "";
+    if (k === "remote_scope") { x = order[scopeKey(x)]; y = order[scopeKey(y)]; }
+    if (k === "hiring_companies") { x = x ? 0 : 1; y = y ? 0 : 1; }
+    if (x < y) return -dir; if (x > y) return dir;
+    return (a.company || a.event || "").localeCompare(b.company || b.event || "");
+  });
+}
+
+function renderJobs() {
+  const q = state.q.toLowerCase();
+  const rows = jobs.filter(r =>
+    state.scopes.has(scopeKey(r.remote_scope)) &&
+    (!state.niche || (r.niche || "").split("; ").includes(state.niche)) &&
+    (state.likely || !(r.nyc_hq || "").startsWith("likely")) &&
+    (!q || [r.company, r.title, r.niche, r.location, r.department].join(" ").toLowerCase().includes(q)));
+  const sorted = sortRows(rows, state.sortJ);
+  document.getElementById("jobsBody").innerHTML = sorted.map(r => {
+    const k = scopeKey(r.remote_scope), sc = SCOPES.find(s => s[0] === k);
+    const check = /check|Unclear/.test(r.remote_scope) ? `<span class="check">${esc(t("check"))}</span>` : "";
+    const nyc = (r.nyc_hq || "").startsWith("yes") ? t("nycYes") : (r.nyc_hq || "").startsWith("likely") ? t("nycLikely") : (r.nyc_hq || "");
+    return `<tr>
+      <td><strong>${esc(r.company)}</strong></td>
+      <td><a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(r.title)}</a>
+          <div class="muted small">${esc(r.location)}</div></td>
+      <td><span class="badge ${sc[2]}">${esc(t(sc[1]))}</span>${check}</td>
+      <td>${esc(r.niche)}</td>
+      <td class="small" title="${esc(r.nyc_hq)}">${esc(nyc)}</td>
+      <td class="small muted">${esc(r.posted)}</td></tr>`;
+  }).join("");
+  const empty = document.getElementById("jobsEmpty");
+  empty.hidden = sorted.length > 0;
+  empty.textContent = jobs.length ? t("noMatch") : t("noData");
+  document.getElementById("jobsCount").textContent = jobs.length ? t("shown")(sorted.length, jobs.length) : "";
+}
+
+function renderEvents() {
+  const q = state.qe.toLowerCase();
+  const rows = events.filter(r => (!state.onlyCo || r.hiring_companies) &&
+    (!q || [r.event, r.venue, r.hiring_companies, r.niche, r.organizer].join(" ").toLowerCase().includes(q)));
+  const sorted = sortRows(rows, state.sortE);
+  document.getElementById("eventsBody").innerHTML = sorted.map(r => `<tr>
+      <td class="small" style="white-space:nowrap">${esc(r.date_ny)}</td>
+      <td><a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(r.event)}</a>
+          ${r.organizer ? `<div class="muted small">${esc(r.organizer)}</div>` : ""}</td>
+      <td class="small">${esc(r.venue)}</td>
+      <td>${r.hiring_companies ? `<strong>${esc(r.hiring_companies)}</strong>` : '<span class="muted">—</span>'}</td>
+      <td class="small">${esc(r.niche)}</td></tr>`).join("");
+  const empty = document.getElementById("eventsEmpty");
+  empty.hidden = sorted.length > 0;
+  empty.textContent = events.length ? t("noMatch") : t("noData");
+  document.getElementById("eventsCount").textContent = events.length ? t("shown")(sorted.length, events.length) : "";
+}
+
+function renderChrome() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  document.getElementById("langBtn").textContent = lang === "ru" ? "EN" : "RU";
+  document.getElementById("updated").textContent = meta && meta.updated
+    ? `${t("updated")}: ${new Date(meta.updated).toLocaleString(lang === "ru" ? "ru-RU" : "en-US", { dateStyle: "medium", timeStyle: "short" })}`
+    : `${t("updated")}: ${t("never")}`;
+  document.getElementById("scopeChips").innerHTML = SCOPES.map(([k, label]) =>
+    `<span class="chip ${state.scopes.has(k) ? "on" : ""}" data-scope="${k}">${esc(t(label))}</span>`).join("");
+  const niches = [...new Set(jobs.flatMap(r => (r.niche || "").split("; ").filter(Boolean)))].sort();
+  document.getElementById("niche").innerHTML = `<option value="">${esc(t("allNiches"))}</option>` +
+    niches.map(n => `<option ${n === state.niche ? "selected" : ""}>${esc(n)}</option>`).join("");
+  document.getElementById("nJobs").textContent = jobs.length ? `(${jobs.length})` : "";
+  document.getElementById("nEvents").textContent = events.length ? `(${events.length})` : "";
+  document.querySelectorAll("th[data-k]").forEach(th => {
+    const s = th.closest("#tab-jobs") ? state.sortJ : state.sortE;
+    th.querySelector(".arrow").textContent = s[0] === th.dataset.k ? (s[1] > 0 ? "↑" : "↓") : "";
+  });
+  const fl = document.getElementById("formLink");
+  fl.hidden = !STREAMLIT_URL; if (STREAMLIT_URL) fl.href = STREAMLIT_URL;
+  renderJobs(); renderEvents();
+}
+
+// --- events ---
+document.getElementById("langBtn").onclick = () => { lang = lang === "ru" ? "en" : "ru"; localStorageSet("lang", lang); renderChrome(); };
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
+  state.tab = b.dataset.tab;
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x === b));
+  document.getElementById("tab-jobs").hidden = state.tab !== "jobs";
+  document.getElementById("tab-events").hidden = state.tab !== "events";
+});
+document.getElementById("scopeChips").onclick = e => {
+  const k = e.target.dataset && e.target.dataset.scope; if (!k) return;
+  state.scopes.has(k) ? state.scopes.delete(k) : state.scopes.add(k); renderChrome();
+};
+document.getElementById("niche").onchange = e => { state.niche = e.target.value; renderJobs(); };
+document.getElementById("likely").onchange = e => { state.likely = e.target.checked; renderJobs(); };
+document.getElementById("onlyCo").onchange = e => { state.onlyCo = e.target.checked; renderEvents(); };
+document.getElementById("q").oninput = e => { state.q = e.target.value; renderJobs(); };
+document.getElementById("qe").oninput = e => { state.qe = e.target.value; renderEvents(); };
+document.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => {
+  const key = th.closest("#tab-jobs") ? "sortJ" : "sortE";
+  state[key] = [th.dataset.k, state[key][0] === th.dataset.k ? -state[key][1] : 1];
+  renderChrome();
+});
+
+(async () => {
+  document.getElementById("likely").checked = state.likely;
+  const [j, e, m] = await Promise.all([load("data/jobs.csv"), load("data/events.csv"), load("data/meta.json")]);
+  jobs = j ? parseCSV(j) : []; events = e ? parseCSV(e) : [];
+  try { meta = m ? JSON.parse(m) : null; } catch (err) { meta = null; }
+  renderChrome();
+})();
+</script>
+</body>
+</html>
