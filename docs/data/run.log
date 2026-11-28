@@ -7,9 +7,9 @@ Hacker News 'Who is hiring?' ...
 → Fireblocks (greenhouse/fireblocks) ... 37 jobs, kept 0  [NYC: yes (curated list)]
 → Uniswap Labs (ashby/uniswap) ... 8 jobs, kept 0  [NYC: yes (curated list)]
 → Clay (ashby/claylabs) ... 62 jobs, kept 0  [NYC: yes (curated list)]
-→ Rogo (ashby/rogo) ... 100 jobs, kept 0  [NYC: yes (curated list)]
+→ Rogo (ashby/rogo) ... 99 jobs, kept 0  [NYC: yes (curated list)]
 → Ramp (ashby/ramp) ... 183 jobs, kept 13  [NYC: yes (curated list)]
-→ Datadog (greenhouse/datadog) ... 390 jobs, kept 5  [NYC: yes (curated list)]
+→ Datadog (greenhouse/datadog) ... 392 jobs, kept 5  [NYC: yes (curated list)]
 → Zocdoc (greenhouse/zocdoc) ... 63 jobs, kept 3  [NYC: yes (curated list)]
 → Oscar Health (greenhouse/oscar) ... 178 jobs, kept 2  [NYC: yes (curated list)]
 → Flatiron Health (greenhouse/flatironhealth) ... 22 jobs, kept 0  [NYC: yes (curated list)]
@@ -33,10 +33,10 @@ Hacker News 'Who is hiring?' ...
 HN posts kept: 4
 RemoteOK ... 100 jobs, kept 0
 Himalayas ... 300 jobs, kept 0
-Jobicy ... 71 jobs, kept 0
+Jobicy ... 246 jobs, kept 2
 
-Saved 41 jobs to docs/data/jobs.csv  (scope: remote)
-Dropped: not NYC: 611, too old: 13
+Saved 43 jobs to docs/data/jobs.csv  (scope: remote)
+Dropped: not NYC: 784, too old: 13
 
 Events in New York ...
   https://api.luma.com/ics/get?entity=discover&id=discplace-Iz...: 50 events, kept 3
