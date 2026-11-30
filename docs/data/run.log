@@ -1,19 +1,19 @@
 Hacker News 'Who is hiring?' ...
-  HN: Ask HN: Who is hiring? (November 2026) — 237 posts
-  HN: Ask HN: Who is hiring? (October 2026) — 251 posts
+  HN: Ask HN: Who is hiring? (November 2026) — 235 posts
+  HN: Ask HN: Who is hiring? (October 2026) — 250 posts
   58 posts mention NYC, 15 new company job boards found
 → Gemini (greenhouse/gemini) ... 22 jobs, kept 6  [NYC: yes (curated list)]
-→ Galaxy (greenhouse/galaxydigitalservices) ... 51 jobs, kept 0  [NYC: yes (curated list)]
-→ Fireblocks (greenhouse/fireblocks) ... 37 jobs, kept 0  [NYC: yes (curated list)]
+→ Galaxy (greenhouse/galaxydigitalservices) ... 50 jobs, kept 0  [NYC: yes (curated list)]
+→ Fireblocks (greenhouse/fireblocks) ... 36 jobs, kept 0  [NYC: yes (curated list)]
 → Uniswap Labs (ashby/uniswap) ... 8 jobs, kept 0  [NYC: yes (curated list)]
-→ Clay (ashby/claylabs) ... 62 jobs, kept 0  [NYC: yes (curated list)]
+→ Clay (ashby/claylabs) ... 63 jobs, kept 0  [NYC: yes (curated list)]
 → Rogo (ashby/rogo) ... 100 jobs, kept 0  [NYC: yes (curated list)]
-→ Ramp (ashby/ramp) ... 183 jobs, kept 13  [NYC: yes (curated list)]
-→ Datadog (greenhouse/datadog) ... 392 jobs, kept 5  [NYC: yes (curated list)]
-→ Zocdoc (greenhouse/zocdoc) ... 62 jobs, kept 3  [NYC: yes (curated list)]
+→ Ramp (ashby/ramp) ... 182 jobs, kept 13  [NYC: yes (curated list)]
+→ Datadog (greenhouse/datadog) ... 390 jobs, kept 5  [NYC: yes (curated list)]
+→ Zocdoc (greenhouse/zocdoc) ... 59 jobs, kept 3  [NYC: yes (curated list)]
 → Oscar Health (greenhouse/oscar) ... 178 jobs, kept 2  [NYC: yes (curated list)]
 → Flatiron Health (greenhouse/flatironhealth) ... 22 jobs, kept 0  [NYC: yes (curated list)]
-→ Tennr (ashby/tennr) ... 23 jobs, kept 0  [NYC: yes (curated list)]
+→ Tennr (ashby/tennr) ... 24 jobs, kept 0  [NYC: yes (curated list)]
 → Talkiatry (ashby/talkiatry) ... 182 jobs, kept 3  [NYC: yes (curated list)]
 → United Risk (lever/auw) ... 19 jobs, kept 0  [NYC: no (main office Omaha Au - One Applied Parkway, also NYC)]
 → Equall (ashby/equall) ... 3 jobs, kept 0  [NYC: yes (most office jobs in NYC)]
@@ -21,22 +21,22 @@ Hacker News 'Who is hiring?' ...
 → Oklo (greenhouse/oklo) ... 54 jobs, kept 0  [NYC: no (main office Santa Clara, also NYC)]
 → Middesk (ashby/middesk) ... 17 jobs, kept 0  [NYC: yes (most office jobs in NYC)]
 → Credit Genie (ashby/creditgenie) ... 14 jobs, kept 0  [NYC: yes (most office jobs in NYC)]
-→ Justworks (greenhouse/justworks) ... 100 jobs, kept 0  [NYC: yes (most office jobs in NYC)]
+→ Justworks (greenhouse/justworks) ... 101 jobs, kept 0  [NYC: yes (most office jobs in NYC)]
 → Prior Labs (ashby/prior-labs) ... 26 jobs, kept 0  [NYC: yes (most office jobs in NYC)]
 → Footprint (ashby/footprint) ... 17 jobs, kept 0  [NYC: yes (most office jobs in NYC)]
 → Bonfire Analytics (ashby/bonfireanalytics) ... 3 jobs, kept 0  [NYC: yes (most office jobs in NYC)]
 → Sheer Health (ashby/sheerhealth) ... 1 jobs, kept 1  [NYC: yes (most office jobs in NYC)]
 → Rebar (ashby/rebar) ... 12 jobs, kept 0  [NYC: yes (most office jobs in NYC)]
 → Somana (ashby/somana.tech) ... 7 jobs, kept 0  [NYC: yes (most office jobs in NYC)]
-→ Kraken Tech (ashby/krakentech) ... 70 jobs, kept 0  [NYC: no (main office London, also NYC)]
+→ Kraken Tech (ashby/krakentech) ... 69 jobs, kept 0  [NYC: no (main office London, also NYC)]
 → Coast (greenhouse/coast) ... 20 jobs, kept 0  [NYC: yes (most office jobs in NYC)]
 HN posts kept: 4
 RemoteOK ... 100 jobs, kept 0
 Himalayas ... 300 jobs, kept 0
-Jobicy ... 227 jobs, kept 1
+Jobicy ... 245 jobs, kept 0
 
-Saved 42 jobs to docs/data/jobs.csv  (scope: remote)
-Dropped: not NYC: 768, too old: 13
+Saved 41 jobs to docs/data/jobs.csv  (scope: remote)
+Dropped: not NYC: 785, too old: 13
 
 Events in New York ...
   https://api.luma.com/ics/get?entity=discover&id=discplace-Iz...: 50 events, kept 3
