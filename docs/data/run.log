@@ -1,5 +1,5 @@
 Hacker News 'Who is hiring?' ...
-  HN: Ask HN: Who is hiring? (December 2026) — 222 posts
+  HN: Ask HN: Who is hiring? (December 2026) — 223 posts
   HN: Ask HN: Who is hiring? (November 2026) — 233 posts
   50 posts mention NYC, 16 new company job boards found
 → Gemini (greenhouse/gemini) ... 5 jobs, kept 1  [NYC: yes (curated list)]
@@ -33,12 +33,12 @@ Hacker News 'Who is hiring?' ...
 → Bonfire Analytics (ashby/bonfireanalytics) ... 4 jobs, kept 0  [NYC: yes (most office jobs in NYC)]
 HN posts kept: 5
 RemoteOK ... 100 jobs, kept 0
-Himalayas ... 300 jobs, kept 1
-Jobicy ... 229 jobs, kept 0
+Himalayas ... 300 jobs, kept 0
+Jobicy ... 248 jobs, kept 0
 
-Saved 41 jobs to docs/data/jobs.csv  (scope: remote)
-Dropped: not NYC: 703
+Saved 40 jobs to docs/data/jobs.csv  (scope: remote)
+Dropped: not NYC: 722
 
 Events in New York ...
-  https://api.luma.com/ics/get?entity=discover&id=discplace-Iz...: 50 events, kept 3
-Saved 3 events to docs/data/events.csv (1 mention a hiring company)
+  https://api.luma.com/ics/get?entity=discover&id=discplace-Iz...: 50 events, kept 6
+Saved 6 events to docs/data/events.csv (2 mention a hiring company)
