@@ -1,6 +1,6 @@
 Hacker News 'Who is hiring?' ...
-  HN: Ask HN: Who is hiring? (December 2026) — 231 posts
-  HN: Ask HN: Who is hiring? (November 2026) — 233 posts
+  HN: Ask HN: Who is hiring? (December 2026) — 233 posts
+  HN: Ask HN: Who is hiring? (November 2026) — 232 posts
   50 posts mention NYC, 16 new company job boards found
 → Gemini (greenhouse/gemini) ... 5 jobs, kept 1  [NYC: yes (curated list)]
 → Galaxy (greenhouse/galaxydigitalservices) ... 62 jobs, kept 0  [NYC: yes (curated list)]
@@ -9,9 +9,9 @@ Hacker News 'Who is hiring?' ...
 → Clay (ashby/claylabs) ... 55 jobs, kept 0  [NYC: yes (curated list)]
 → Rogo (ashby/rogo) ... 101 jobs, kept 0  [NYC: yes (curated list)]
 → Ramp (ashby/ramp) ... 185 jobs, kept 10  [NYC: yes (curated list)]
-→ Datadog (greenhouse/datadog) ... 403 jobs, kept 4  [NYC: yes (curated list)]
+→ Datadog (greenhouse/datadog) ... 401 jobs, kept 4  [NYC: yes (curated list)]
 → Zocdoc (greenhouse/zocdoc) ... 63 jobs, kept 3  [NYC: yes (curated list)]
-→ Oscar Health (greenhouse/oscar) ... 165 jobs, kept 1  [NYC: yes (curated list)]
+→ Oscar Health (greenhouse/oscar) ... 162 jobs, kept 1  [NYC: yes (curated list)]
 → Flatiron Health (greenhouse/flatironhealth) ... 14 jobs, kept 0  [NYC: yes (curated list)]
 → Tennr (ashby/tennr) ... 27 jobs, kept 0  [NYC: yes (curated list)]
 → Talkiatry (ashby/talkiatry) ... 180 jobs, kept 2  [NYC: yes (curated list)]
@@ -21,7 +21,7 @@ Hacker News 'Who is hiring?' ...
 → Middesk (ashby/middesk) ... 16 jobs, kept 0  [NYC: yes (most office jobs in NYC)]
 → WorkWhile (ashby/workwhilejobs) ... 7 jobs, kept 0  [NYC: no (main office San Francisco, also NYC)]
 → Prior Labs (ashby/prior-labs) ... 26 jobs, kept 0  [NYC: yes (most office jobs in NYC)]
-→ Rho (ashby/rho) ... 49 jobs, kept 1  [NYC: yes (most office jobs in NYC)]
+→ Rho (ashby/rho) ... 50 jobs, kept 1  [NYC: yes (most office jobs in NYC)]
 → Somana (ashby/somana.tech) ... 10 jobs, kept 0  [NYC: yes (most office jobs in NYC)]
 → United Risk (lever/auw) ... 20 jobs, kept 0  [NYC: no (main office Omaha Au - One Applied Parkway, also NYC)]
 → Equall (ashby/equall) ... 3 jobs, kept 0  [NYC: yes (most office jobs in NYC)]
@@ -34,10 +34,10 @@ Hacker News 'Who is hiring?' ...
 HN posts kept: 5
 RemoteOK ... 100 jobs, kept 0
 Himalayas ... 300 jobs, kept 0
-Jobicy ... 260 jobs, kept 0
+Jobicy ... 252 jobs, kept 0
 
 Saved 38 jobs to docs/data/jobs.csv  (scope: remote)
-Dropped: not NYC: 732
+Dropped: not NYC: 728
 
 Events in New York ...
   https://api.luma.com/ics/get?entity=discover&id=discplace-Iz...: 48 events, kept 4
