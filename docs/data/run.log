@@ -34,13 +34,13 @@ Hacker News 'Who is hiring?' ...
 HN posts kept: 2
 RemoteOK ... 100 jobs, kept 0
 Himalayas ... 300 jobs, kept 0
-Jobicy ... 238 jobs, kept 0
+Jobicy ... 231 jobs, kept 0
 
 Saved 35 jobs to docs/data/jobs.csv  (scope: remote)
-Dropped: not NYC: 732, too old: 13
+Dropped: not NYC: 724, too old: 13
 Skipped boards (fix board name in COMPANIES):
   Credit Genie: not found
 
 Events in New York ...
-  https://api.luma.com/ics/get?entity=discover&id=discplace-Iz...: 40 events, kept 5
+  https://api.luma.com/ics/get?entity=discover&id=discplace-Iz...: 43 events, kept 5
 Saved 5 events to docs/data/events.csv (2 mention a hiring company)
